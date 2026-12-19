@@ -11,3 +11,5 @@ __pycache__/
 .env.local
 *.log
 .DS_Store
+*.egg-info/
+*.tsbuildinfo
