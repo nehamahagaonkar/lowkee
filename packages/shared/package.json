@@ -1,0 +1,16 @@
+{
+  "name": "@lowkee/shared",
+  "version": "0.0.0",
+  "private": true,
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "scripts": {
+    "build": "tsc --noEmit",
+    "lint": "eslint src/",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@lowkee/config": "workspace:*",
+    "typescript": "^5.9.2"
+  }
+}

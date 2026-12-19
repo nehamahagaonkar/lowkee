@@ -1,0 +1,12 @@
+{
+  "name": "@lowkee/config",
+  "version": "0.0.0",
+  "private": true,
+  "exports": {
+    "./tsconfig.json": "./tsconfig.json",
+    "./eslint.config.mjs": "./eslint.config.mjs"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  }
+}
