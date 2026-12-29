@@ -1,5 +1,9 @@
-<<<<<<< HEAD
+
 # Lowkee
+https://unrivaled-phoenix-9f0ef0.netlify.app/ 
+temporariy hosed in netify 
+Vercel and Render hosting is in progress
+will appreciate some UI changes
 
 Lowkee is an AI business manager for D2C brands. It watches business numbers, identifies leaks, explains findings in plain language, drafts fixes, and executes only after owner approval.
 
