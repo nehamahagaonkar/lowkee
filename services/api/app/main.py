@@ -4,6 +4,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.core.config import get_settings
 from app.routers.waitlist import router as waitlist_router
 
+import logging
+
 settings = get_settings()
 
 app = FastAPI(title="Lowkee API", version="0.1.0")
@@ -15,10 +17,31 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+def check_supabase() -> bool:
+    if not settings.supabase_url or not settings.supabase_service_role_key:
+        return False
+    try:
+        from supabase import ClientOptions, create_client
+
+        supabase = create_client(
+            settings.supabase_url,
+            settings.supabase_service_role_key,
+            options=ClientOptions(postgrest_client_timeout=3),
+        )
+        supabase.table("waitlist").select("email").limit(1).execute()
+        return True
+    except Exception:
+        logging.exception("Error occurred while checking Supabase")
+        return False
 
 @app.get("/health")
-async def health() -> dict[str, str]:
-    return {"status": "ok"}
+def health():
+    ok = check_supabase()
+    return {
+        "status": "ok" if ok else "degraded",
+        "service": "lowkee-api",
+        "dependencies": {"supabase": "ok" if ok else "unavailable"},
+    }
 
 
 app.include_router(waitlist_router)
