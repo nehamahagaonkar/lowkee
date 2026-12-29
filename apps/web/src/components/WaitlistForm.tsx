@@ -2,7 +2,7 @@
 
 import { FormEvent, useState } from "react";
 import { z } from "zod";
-import { supabase } from "@/lib/supabase";
+import { isSupabaseConfigured, supabase } from "@/lib/supabase";
 
 const waitlistSchema = z.object({
   email: z.string().trim().email("Enter a valid email address."),
@@ -34,6 +34,12 @@ export function WaitlistForm({ compact = false }: { compact?: boolean }) {
     if (!parsed.success) {
       setStatus("error");
       setMessage(parsed.error.errors[0]?.message ?? "Check your details.");
+      return;
+    }
+
+    if (!isSupabaseConfigured) {
+      setStatus("error");
+      setMessage("Demo mode: waitlist submissions are unavailable.");
       return;
     }
 

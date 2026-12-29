@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@lowkee/shared": "workspace:*",
+    "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.57.4",
     "next": "^15.5.2",
     "react": "^19.1.1",

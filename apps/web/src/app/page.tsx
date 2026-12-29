@@ -15,7 +15,7 @@ export default function Home() {
       <header className="site-header">
         <div className="container-shell header-inner">
           <a href="#top" aria-label="Lowkee home">
-            <Image src="/logo-lockup.png" alt="lowkee" width={210} height={57} priority />
+            <Image src="/logo-lockup.png" alt="lowkee" width={76} height={76} priority />
           </a>
           <nav className="nav-links" aria-label="Primary">
             <a href="#how">How it works</a>
@@ -145,7 +145,7 @@ export default function Home() {
 
       <footer className="footer">
         <div className="container-shell footer-inner">
-          <a href="#top" aria-label="Lowkee home"><Image className="footer-logo" src="/logo-lockup.png" alt="lowkee" width={180} height={49} /></a>
+          <a href="#top" aria-label="Lowkee home"><Image className="footer-logo" src="/logo-lockup.png" alt="lowkee" width={76} height={76} /></a>
           <nav className="footer-links" aria-label="Legal"><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav>
           <span>© 2026 Lowkee</span>
         </div>

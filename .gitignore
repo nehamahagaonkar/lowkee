@@ -1,6 +1,7 @@
 node_modules/
 .pnpm-store/
 .next/
+out/
 dist/
 .turbo/
 .venv/
@@ -9,6 +10,8 @@ __pycache__/
 .ruff_cache/
 .env
 .env.local
+.env*.local
+supabase/.temp/
 *.log
 .DS_Store
 *.egg-info/
