@@ -1,12 +1,13 @@
+import logging
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.core.config import get_settings
 from app.routers.waitlist import router as waitlist_router
 
-import logging
-
 settings = get_settings()
+logger = logging.getLogger(__name__)
 
 app = FastAPI(title="Lowkee API", version="0.1.0")
 app.add_middleware(
@@ -31,7 +32,7 @@ def check_supabase() -> bool:
         supabase.table("waitlist").select("email").limit(1).execute()
         return True
     except Exception:
-        logging.exception("Error occurred while checking Supabase")
+        logger.exception("Error occurred while checking Supabase")
         return False
 
 @app.get("/health")
