@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Lowkee
 
 Lowkee is an AI business manager for D2C brands. It watches business numbers, identifies leaks, explains findings in plain language, drafts fixes, and executes only after owner approval.
