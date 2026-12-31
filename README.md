@@ -193,3 +193,26 @@ GitHub Actions runs web type checks, builds, API tests, and Ruff checks from `.g
 - Static frontend: deploy `apps/web/out` only after running the web build.
 - Full Next.js server features: deploy through a Node-capable host and configure public environment variables.
 - Supabase: use the hosted project for production; keep service-role credentials on the server only.
+
+## Health check
+
+`GET /health` reports the status of the API and Supabase. It needs no login and returns no keys, internal URLs or error messages.
+
+Example when Supabase is reachable:
+
+```json
+{
+  "status": "ok",
+  "service": "lowkee-api",
+  "dependencies": { "supabase": "ok" }
+}
+```
+
+If Supabase is unreachable or not configured, `status` is `degraded` and `dependencies.supabase` is `unavailable`.
+
+### Liveness and readiness
+
+- **Liveness** (is the API running?): `/health` returns `200`.
+- **Readiness** (can it use what it depends on?): check that `dependencies.supabase` is `ok`. The HTTP status stays `200` even when it is not.
+
+The Supabase check needs `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` in `.env`.
